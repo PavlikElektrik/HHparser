@@ -3,7 +3,15 @@ import re
 
 
 class Vacancy:
-    __slots__ = ("id", "title", "url", "salary_from", "salary_to", "currency", "description")
+    __slots__ = (
+        "id",
+        "title",
+        "url",
+        "salary_from",
+        "salary_to",
+        "currency",
+        "description",
+    )
 
     def __init__(
         self,
@@ -79,7 +87,8 @@ class Vacancy:
                 desc_parts.append(snippet.get("responsibility"))
         if not desc_parts:
             employer = item.get("employer") or {}
-            emp_name = employer.get("name") if isinstance(employer, dict) else None
+            emp_name = employer.get("name") \
+                if isinstance(employer, dict) else None
             area = item.get("area") or {}
             area_name = area.get("name") if isinstance(area, dict) else None
             if emp_name:
@@ -100,7 +109,8 @@ class Vacancy:
         )
 
     @classmethod
-    def cast_to_object_list(cls, items: List[Dict[str, Any]]) -> List["Vacancy"]:
+    def cast_to_object_list(cls,
+                            items: List[Dict[str, Any]]) -> List["Vacancy"]:
         return [cls.from_hh_item(it) for it in items]
 
     def __lt__(self, other: "Vacancy") -> bool:

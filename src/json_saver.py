@@ -28,7 +28,9 @@ class JSONSaver(BaseStorage):
             return []
 
     def _save_raw(self, raw: List[dict]) -> None:
-        self._filename.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
+        self._filename.write_text(
+            json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
 
     def add_vacancy(self, vacancy: Vacancy) -> None:
         raw = self._load_raw()

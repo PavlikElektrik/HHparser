@@ -5,6 +5,7 @@
     python -m src.data_import
 
 """
+
 import argparse
 import json
 from pathlib import Path
@@ -20,9 +21,24 @@ def load_items_from_file(path: Path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input", "-i", default="data/vacancies.json", help="файл с исходными вакансиями (HH формат)")
-    parser.add_argument("--output", "-o", default="data/collected_vacancies.json", help="куда сохраняем вакансии")
-    parser.add_argument("--top", "-t", type=int, default=5, help="сколько топ-вакансий показать")
+    parser.add_argument(
+        "--input",
+        "-i",
+        default="data/vacancies.json",
+        help="файл с исходными вакансиями (HH формат)",
+    )
+    parser.add_argument(
+        "--output",
+        "-o",
+        default="data/collected_vacancies.json",
+        help="куда сохраняем вакансии",
+    )
+    parser.add_argument(
+        "--top", "-t",
+        type=int,
+        default=5,
+        help="сколько топ-вакансий показать"
+    )
     args = parser.parse_args()
 
     input_path = Path(args.input)
@@ -46,10 +62,15 @@ def main():
 
     print(f"Добавлено новых вакансий: {added}")
 
-    sorted_v = sorted(vacancies, key=lambda vv: vv.avg_salary, reverse=True)
+    sorted_v = sorted(vacancies,
+                      key=lambda vv: vv.avg_salary,
+                      reverse=True)
     print(f"ТОП {args.top} вакансий по средней зарплате:")
     for i, v in enumerate(sorted_v[: args.top], start=1):
-        print(f"{i}. {v.title} (id={v.id}) — avg_salary={v.avg_salary} {v.currency or ''}")
+        print(
+            f"{i}. {v.title} (id={v.id}) — avg_salary={v.avg_salary}"
+            f" {v.currency or ''}"
+        )
 
 
 if __name__ == "__main__":

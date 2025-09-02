@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
 from typing import List, Dict, Any
-import requests
 
 
 class BaseAPI(ABC):
@@ -22,7 +21,9 @@ class BaseAPI(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def get_vacancies(self, text: str, per_page: int = 20, page: int = 0) -> List[Dict[str, Any]]:
+    def get_vacancies(
+        self, text: str, per_page: int = 20, page: int = 0
+    ) -> List[Dict[str, Any]]:
         """
         Получить вакансии по текстовому запросу (ключевое слово).
         Возвращает список словарей (сырые записи из API).

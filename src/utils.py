@@ -2,9 +2,12 @@ from typing import List
 from .vacancy import Vacancy
 
 
-def filter_vacancies_by_keywords(vacancies: List[Vacancy], keywords: List[str]) -> List[Vacancy]:
+def filter_vacancies_by_keywords(
+        vacancies: List[Vacancy], keywords: List[str]
+) -> List[Vacancy]:
     """
-    Возвращает вакансии, где хотя бы одно ключевое слово встречается в заголовке или описании.
+    Возвращает вакансии, где хотя бы одно ключевое слово
+    встречается в заголовке или описании.
     """
     if not keywords:
         return vacancies[:]
@@ -17,7 +20,9 @@ def filter_vacancies_by_keywords(vacancies: List[Vacancy], keywords: List[str]) 
     return result
 
 
-def sort_vacancies_by_salary(vacancies: List[Vacancy], reverse: bool = True) -> List[Vacancy]:
+def sort_vacancies_by_salary(
+        vacancies: List[Vacancy], reverse: bool = True
+) -> List[Vacancy]:
     """
     Сортирует вакансии по средней зарплате (по убыванию по умолчанию).
     """
@@ -41,10 +46,17 @@ def print_vacancies(vacancies: List[Vacancy]) -> None:
             else "Зарплата не указана"
         )
         if v.salary_from and v.salary_to:
-            salary_str = f"{int(v.salary_from):,}".replace(",", " ") + " - " + f"{int(v.salary_to):,}".replace(",", " ")
+            salary_str = (
+                    f"{int(v.salary_from):,}".replace(",", " ")
+                    + " - "
+                    + f"{int(v.salary_to):,}".replace(",", " ")
+            )
         if v.currency:
             salary_str = salary_str + f" {v.currency}"
         print(f"Зарплата: {salary_str}")
         print(f"Ссылка: {v.url}")
-        print(f"Описание: {v.description[:200] + ('...' if len(v.description) > 200 else '')}")
+        print(
+            f"Описание: {v.description[:200] +
+                         ('...' if len(v.description) > 200 else '')}"
+        )
     print("-" * 40)

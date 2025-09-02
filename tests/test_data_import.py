@@ -18,7 +18,8 @@ def sample_json_file():
                 "name": "Python Developer",
                 "alternate_url": "http://example.com/1",
                 "salary": {"from": 100000, "to": 150000, "currency": "RUR"},
-                "snippet": {"requirement": "Python", "responsibility": "Backend dev"},
+                "snippet": {"requirement": "Python",
+                            "responsibility": "Backend dev"},
             },
             {
                 "id": "2",
@@ -61,7 +62,16 @@ def test_main_integration(sample_json_file, capsys):
 
     # эмулируем запуск main() с аргументами
     import sys
-    sys.argv = ["prog", "--input", str(sample_json_file), "--output", str(out_path), "--top", "1"]
+
+    sys.argv = [
+        "prog",
+        "--input",
+        str(sample_json_file),
+        "--output",
+        str(out_path),
+        "--top",
+        "1",
+    ]
 
     main()
 
@@ -72,5 +82,3 @@ def test_main_integration(sample_json_file, capsys):
     saved_data = json.loads(out_path.read_text(encoding="utf-8"))
     assert isinstance(saved_data, list)
     assert len(saved_data) == 2
-
-

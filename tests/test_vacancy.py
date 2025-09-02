@@ -2,7 +2,11 @@ from src.vacancy import Vacancy
 
 
 def test_salary_validation_and_avg():
-    v1 = Vacancy(id="1", title="A", url="", salary_from=100000, salary_to=140000, currency="RUR")
+    v1 = Vacancy(
+        id="1", title="A", url="",
+        salary_from=100000,
+        salary_to=140000, currency="RUR"
+    )
     assert v1.salary_from == 100000.0
     assert v1.salary_to == 140000.0
     assert v1.avg_salary == 120000.0
@@ -12,10 +16,13 @@ def test_salary_validation_and_avg():
 
 
 def test_salary_parsing_and_none():
-    v = Vacancy(id="1", title="T", url="u", salary_from="100 000", salary_to="150000")
+    v = Vacancy(id="1", title="T", url="u",
+                salary_from="100 000",
+                salary_to="150000")
     assert int(v.salary_from) == 100000
     assert int(v.salary_to) == 150000
-    v2 = Vacancy(id="2", title="T2", url="u2", salary_from=None, salary_to=None)
+    v2 = Vacancy(id="2", title="T2", url="u2",
+                 salary_from=None, salary_to=None)
     assert v2.avg_salary == 0.0
 
 
@@ -34,7 +41,7 @@ def test_from_hh_item_and_cast():
         "name": "Name",
         "alternate_url": "http://x",
         "salary": None,
-        "snippet": {"requirement": "req", "responsibility": "res"}
+        "snippet": {"requirement": "req", "responsibility": "res"},
     }
     v = Vacancy.from_hh_item(item)
     assert "req" in v.description
@@ -45,7 +52,7 @@ def test_from_hh_item_and_cast():
         "salary": None,
         "snippet": {},
         "employer": {"name": "EMP"},
-        "area": {"name": "Moscow"}
+        "area": {"name": "Moscow"},
     }
     v2 = Vacancy.from_hh_item(item2)
     assert "Работодатель" in v2.description and "Регион" in v2.description
